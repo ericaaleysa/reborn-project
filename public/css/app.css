@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+/* Pertahankan baris @source bawaan Laravel di file-mu */
+
+@theme {
+    /* Warna poster */
+    --color-navy: #192F7C;
+    --color-accent: #529AFF;
+    --color-secondary: #396BBB;
+    --color-soft: #A8CFF5;
+
+    /* Turunan untuk tema terang */
+    --color-navy-dark: #122259;
+    --color-soft-light: #EAF3FC;
+    --color-petal: #F4F7FC;       /* bunga pudar */
+    --color-petal-line: #DCE4F0;  /* garis bunga */
+
+    --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Permanent Marker', Impact, 'Arial Black', sans-serif;
+    --font-label: 'Patrick Hand SC', 'Trebuchet MS', system-ui, sans-serif;
+}
+
+@layer base {
+    body { @apply bg-white text-navy font-sans antialiased; }
+    h1, h2 { @apply font-display tracking-wide; }
+    h3, h4 { @apply font-label font-bold tracking-wide; }
+    a { @apply text-secondary hover:text-navy underline-offset-2; }
+}
+
+@layer components {
+    /* Blok judul navy dengan huruf biru terang, seperti poster */
+    .title-block { @apply inline-block rounded bg-navy px-8 py-4 text-accent font-display; }
+
+    .btn-primary { @apply inline-block rounded-lg bg-navy px-5 py-2.5 font-semibold text-white transition hover:bg-navy-dark; }
+    .btn-outline { @apply inline-block rounded-lg border-2 border-navy px-5 py-2.5 font-semibold text-navy transition hover:bg-soft-light; }
+    .badge { @apply inline-block rounded-full bg-soft px-3 py-1 font-label text-sm font-bold text-navy; }
+    .card { @apply rounded-xl border border-petal-line bg-petal p-5; }
+    .label { @apply font-label uppercase tracking-wider text-secondary; }
+
+    /* Lingkaran konsentris halftone, dipasang di belakang karakter atau hero */
+    .rings {
+        background:
+            radial-gradient(color-mix(in srgb, var(--color-accent) 55%, transparent) 1.6px, transparent 1.8px) 0 0 / 11px 11px,
+            repeating-radial-gradient(circle at 100% 50%, var(--color-soft) 0 56px, #fff 56px 112px);
+    }
+}

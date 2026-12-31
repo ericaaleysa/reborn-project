@@ -1,0 +1,93 @@
+/* ReBORN: gaya halaman daftar/masuk. Warna dari tema-warna-dan-konteks-web.md */
+:root {
+  --navy: #192f7c;
+  --accent: #529aff;      /* hanya untuk judul besar di atas navy */
+  --secondary: #396bbb;   /* link, subjudul */
+  --soft: #a8cff5;        /* latar badge/kartu */
+  --border: #6b83b8;      /* batas input, kontras >= 3:1 di atas putih */
+  --error: #b3261e;
+  --ok-bg: #e8f1fc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy);
+  background: #fff;
+  line-height: 1.5;
+}
+
+.auth { min-height: 100vh; display: grid; grid-template-columns: 5fr 7fr; }
+
+.auth-brand {
+  background:
+    radial-gradient(circle at 20% 85%, rgba(168, 207, 245, .35) 0 2px, transparent 3px) 0 0 / 14px 14px,
+    var(--navy);
+  color: #fff;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .75rem;
+}
+.auth-logo { font-size: 3rem; font-weight: 800; letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+.auth-tagline { margin: 0; font-size: 1.1rem; color: #fff; max-width: 22rem; }
+
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; }
+.auth-card { width: 100%; max-width: 26rem; }
+.auth-card h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+.auth-card .lead { margin: 0 0 1.25rem; color: var(--secondary); }
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"] {
+  width: 100%;
+  padding: .65rem .75rem;
+  font: inherit;
+  color: var(--navy);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.hint { margin: .25rem 0 0; font-size: .875rem; color: #4a5a8a; }
+.error { margin: .25rem 0 0; font-size: .875rem; color: var(--error); font-weight: 600; }
+
+.check { display: flex; gap: .5rem; align-items: flex-start; margin-bottom: 1rem; }
+.check input { margin-top: .3rem; }
+
+a { color: var(--secondary); }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+
+.btn {
+  display: block; width: 100%; text-align: center; cursor: pointer;
+  padding: .75rem 1rem; font: inherit; font-weight: 700;
+  border-radius: 8px; border: 2px solid var(--navy); text-decoration: none;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #12235e; }
+.btn-outline { background: #fff; color: var(--navy); }
+.btn-outline:hover { background: var(--ok-bg); }
+.btn-link { background: none; border: 0; padding: 0; width: auto; display: inline; color: var(--secondary); text-decoration: underline; font-weight: 400; }
+
+.divider { display: flex; align-items: center; gap: .75rem; margin: 1.25rem 0; color: #4a5a8a; font-size: .875rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--soft); }
+
+.alert { padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; background: var(--ok-bg); border: 1px solid var(--soft); }
+.alert-error { background: #fdecea; border-color: #f5b5b0; color: var(--error); }
+
+.foot { margin-top: 1.25rem; text-align: center; font-size: .95rem; }
+.section { border-top: 1px solid var(--soft); margin-top: 1.5rem; padding-top: 1.25rem; }
+.section h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+.readonly { padding: .65rem .75rem; background: var(--ok-bg); border-radius: 8px; word-break: break-all; }
+
+@media (max-width: 760px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-brand { padding: 1.25rem 1.5rem; }
+  .auth-logo { font-size: 2rem; }
+  .auth-tagline { font-size: .95rem; }
+}
